@@ -1009,3 +1009,168 @@ html[data-theme="light"] .grain::before { opacity: 0.05; mix-blend-mode: multipl
 }
 .cta-big h2 em { color: var(--fg-3); font-style: italic; }
 .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   Targets: tablets (<= 960px), phones (<= 640px), small (<= 420px).
+   Desktop (>= 961px) is untouched.
+   ========================================================= */
+
+/* ---------- tablets & small laptops ---------- */
+@media (max-width: 960px) {
+  /* nav: shrink links to fit */
+  .nav-link { padding: 8px 10px; font-size: 12px; }
+  .nav-link-num { display: none; }
+  .nav { padding: 14px 0; }
+  .nav-inner { gap: 14px; }
+  .brand { font-size: 12px; gap: 8px; }
+  .brand-name { font-size: 13px; }
+  .brand-page { min-width: 0; }
+  .cmdk-pill { padding: 6px 10px; font-size: 11.5px; }
+
+  /* hero */
+  .hero { padding-top: 32px; padding-bottom: 64px; }
+  .hero-label { font-size: 10.5px; margin-bottom: 28px; padding-bottom: 12px; max-width: 100%; }
+  .hero-label .sep { margin: 0 6px; }
+  .hero-cta { margin-top: 32px; gap: 10px; }
+  .hero-meta { margin-top: 56px; gap: 20px; padding-top: 24px; }
+
+  /* sections and CTAs */
+  .sec { padding: 56px 0; }
+  .cta-big { padding: 72px 0; }
+  .cta-big h2 { margin-bottom: 28px; }
+  .footer { padding: 48px 0 32px; margin-top: 72px; }
+  .footer-grid { margin-bottom: 32px; }
+
+  /* terminal */
+  .terminal-chrome { padding: 10px 12px; gap: 10px; }
+  .terminal-title { font-size: 10.5px; }
+  .terminal-tabs { display: none; }
+  .terminal-body {
+    padding: 18px 16px;
+    font-size: 11.5px;
+    line-height: 1.7;
+    min-height: 260px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .terminal-body .tout { font-size: 11px; }
+
+  /* marquee — reduce height */
+  .marquee { padding: 24px 0; }
+
+  /* project rows (Work & Home featured) */
+  .proj-row {
+    display: grid;
+    grid-template-columns: 36px 1fr 20px;
+    gap: 4px 14px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .proj-row .proj-num { font-size: 11px; color: var(--fg-3); padding-top: 4px; }
+  .proj-row > div:nth-of-type(2) { grid-column: 2; min-width: 0; }
+  .proj-row .proj-title { font-family: var(--serif); font-size: 22px; line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .proj-row .proj-desc { font-size: 13px; line-height: 1.5; color: var(--fg-2); margin: 0 0 8px; }
+  .proj-row .proj-status { font-size: 10.5px; }
+  .proj-row .proj-tech {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .proj-row .proj-arrow {
+    grid-column: 3;
+    grid-row: 1;
+    font-family: var(--mono);
+    font-size: 18px;
+    color: var(--fg-3);
+    padding-top: 4px;
+  }
+
+  /* project detail */
+  .pd-hero { padding-top: 24px; padding-bottom: 32px; }
+  .pd-meta-row { gap: 14px; margin: 20px 0 32px; padding: 12px 0; }
+  .pd-meta-row > div { font-size: 11px; }
+  .pd-next {
+    margin-top: 72px;
+    padding-top: 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .pd-next a { font-size: 22px; }
+  .pd-next a[style*="right"] { text-align: left !important; }
+
+  /* CV timeline — tighten */
+  .tl-item { padding: 24px 0; gap: 8px; }
+  .tl-role { font-size: 20px; }
+
+  /* skills — already span full at <= 900, but tighten padding */
+  .skill-cell { padding: 22px 20px; }
+  .skill-cell-head { margin-bottom: 16px; }
+  .skill-cell h4 { font-size: 19px; }
+
+  /* about body */
+  .about-body p { font-size: 15.5px; line-height: 1.6; max-width: 100%; }
+  .about-body p.first::first-letter { font-size: 48px; margin-right: 8px; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 720px) {
+  /* nav: on phones, nav-links don't fit anymore — hide them
+     (the Search pill opens the command palette which serves as mobile navigation) */
+  .nav-links { display: none; }
+}
+
+@media (max-width: 640px) {
+  .shell { padding: 0 18px; }
+
+  /* buttons a bit denser */
+  .btn { padding: 10px 16px; font-size: 12px; gap: 8px; }
+
+  /* nav: hide Search text, keep icon on small screens */
+  .cmdk-pill span:not(:empty) { display: none; }
+  .cmdk-pill { padding: 7px 9px; gap: 0; }
+
+  /* hero meta to single column on phones */
+  .hero-meta { grid-template-columns: 1fr; gap: 18px; }
+
+  /* display headings: clamp already handles it; ensure no overflow */
+  .display { word-break: break-word; hyphens: auto; }
+
+  /* project rows: hide tech column to save space; keep status/desc */
+  .proj-row { grid-template-columns: 30px 1fr 16px; gap: 4px 10px; padding: 18px 0; }
+  .proj-row .proj-title { font-size: 20px; }
+  .proj-row .proj-tech { display: none; }
+
+  /* terminal denser on phones */
+  .terminal-body { padding: 14px 14px; font-size: 11px; min-height: 220px; }
+
+  /* project detail buttons wrap cleanly */
+  .pd-body h3 { font-size: 24px; margin: 36px 0 14px; }
+  .pd-body p { font-size: 15px; }
+
+  /* CV print button row */
+  .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* footer denser */
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-mark { font-size: 36px; }
+}
+
+/* ---------- small phones ---------- */
+@media (max-width: 420px) {
+  .shell { padding: 0 14px; }
+  .nav { padding: 10px 0; }
+  .brand { font-size: 11.5px; }
+  .brand-name { font-size: 12.5px; }
+  .brand-slash { margin: 0 4px; }
+  .icon-btn { width: 30px; height: 30px; }
+  .hero-label { font-size: 10px; letter-spacing: 0.06em; }
+  .hero-lede, .lede { font-size: 16px; }
+  .sec-title { font-size: clamp(26px, 7vw, 38px); }
+  .cta-big h2 { font-size: clamp(36px, 9vw, 56px); }
+  .pd-next a { font-size: 20px; }
+}
